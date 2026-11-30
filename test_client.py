@@ -2,7 +2,7 @@
 """
 Grader-style checks for server.py, using nothing but the socket module.
 
-    python test_client.py [host] [port]      # default localhost 8080
+    python test_client.py [host] [port] [--quick]   # default localhost 8080
 
 Every scenario opens exactly ONE socket and counts how many complete
 responses it gets back before the socket is done.
@@ -12,8 +12,9 @@ import socket
 import sys
 import time
 
-HOST = sys.argv[1] if len(sys.argv) > 1 else "localhost"
-PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 8080
+_POSITIONAL = [a for a in sys.argv[1:] if not a.startswith("--")]
+HOST = _POSITIONAL[0] if len(_POSITIONAL) > 0 else "localhost"
+PORT = int(_POSITIONAL[1]) if len(_POSITIONAL) > 1 else 8080
 
 # The six requests from the assignment sheet, with the expected results.
 GRADER_SCRIPT = [

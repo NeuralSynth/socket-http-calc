@@ -1,4 +1,4 @@
-# Calculator that stays on the line
+# Raw-socket HTTP/1.1 server in Python
 
 An HTTP/1.1 calculator written against the raw `socket` module. No frameworks,
 no `http.server`. One TCP connection serves any number of requests.
