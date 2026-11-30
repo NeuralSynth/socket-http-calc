@@ -219,7 +219,7 @@ class Connection:
         length = int(raw)
         if length > MAX_BODY_BYTES:
             raise BadRequest(413, "body too large")
-        # This is the line the assignment is about: exactly `length` bytes.
+        # This is the line the spec is about: exactly `length` bytes.
         # Byte length+1 stays in self.buf and belongs to the next request.
         return self._read_exact(length)
 

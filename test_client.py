@@ -16,7 +16,7 @@ _POSITIONAL = [a for a in sys.argv[1:] if not a.startswith("--")]
 HOST = _POSITIONAL[0] if len(_POSITIONAL) > 0 else "localhost"
 PORT = int(_POSITIONAL[1]) if len(_POSITIONAL) > 1 else 8080
 
-# The six requests from the assignment sheet, with the expected results.
+# The six requests from the spec sheet, with the expected results.
 GRADER_SCRIPT = [
     ("GET", "/add?a=2&b=3", 200, "5"),
     ("GET", "/sub?a=10&b=4", 200, "6"),
